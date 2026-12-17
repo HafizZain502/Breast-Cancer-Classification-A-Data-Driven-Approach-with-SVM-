@@ -188,7 +188,7 @@ def main() -> dict:
     print("SVM best params:", lf["svm_best_params"])
     r = lf["same_split_as_notebook"]
     print(f"{r['model']}: acc={r['accuracy']:.4f} malignant missed {r['malignant_missed']}/{r['malignant_total']}")
-    print("Repeated nested CV:", {k: round(v, 4) for k, v in lf["repeated_nested_cv"].items()})
+    print("Repeated nested CV:", {k: round(v, 4) for k, v in lf["repeated_nested_cv"].items() if k != "fold_accuracies"})
     return out
 
 
