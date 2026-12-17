@@ -74,10 +74,14 @@ def _figure(draw, mode: str, title: str, subtitle: str | None, size):
     _style(c)
     fig, ax = plt.subplots(figsize=size)
     draw(ax, c)
-    fig.suptitle(title, x=0.02, ha="left", fontsize=15, fontweight="bold", color=c["ink"])
+    w, h = fig.get_size_inches()
+    top_in = 0.45 + (0.3 if subtitle else 0.0)  # inches reserved for the heading
+    fig.tight_layout(rect=(0, 0, 1, 1 - top_in / h))
+    fig.text(0.02, 1 - 0.12 / h, title, ha="left", va="top", fontsize=15,
+             fontweight="bold", color=c["ink"])
     if subtitle:
-        fig.text(0.02, 0.905, subtitle, ha="left", fontsize=11.5, color=c["muted"])
-    fig.tight_layout(rect=(0, 0, 1, 0.88 if subtitle else 0.93))
+        fig.text(0.02, 1 - 0.45 / h, subtitle, ha="left", va="top", fontsize=11.5,
+                 color=c["muted"])
     return fig
 
 
@@ -97,9 +101,9 @@ def render(draw, name: str, outdir: Path, title: str, subtitle: str | None = Non
             written.append(p)
         plt.close(fig)
     if social:
-        fig = _figure(draw, "light", title, subtitle, (12.8, 6.4))
+        fig = _figure(draw, "light", title, subtitle, (8.0, 4.0))
         p = outdir / "social-preview.png"
-        fig.savefig(p, dpi=100, metadata={"Software": None})
+        fig.savefig(p, dpi=160, metadata={"Software": None})
         plt.close(fig)
         written.append(p)
     return written
