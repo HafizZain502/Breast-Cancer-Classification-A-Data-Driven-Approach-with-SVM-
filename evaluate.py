@@ -142,7 +142,8 @@ def repeated_nested_cv(df: pd.DataFrame, repeats: int = 5) -> dict:
     return {"outer_folds": len(a), "accuracy_mean": float(a.mean()),
             "accuracy_min": float(a.min()), "accuracy_max": float(a.max()),
             "accuracy_p05": float(np.percentile(a, 5)), "accuracy_p95": float(np.percentile(a, 95)),
-            "malignant_recall_mean": float(np.mean(recalls))}
+            "malignant_recall_mean": float(np.mean(recalls)),
+            "fold_accuracies": [float(v) for v in a]}
 
 
 def historical_replay(df: pd.DataFrame) -> dict:
