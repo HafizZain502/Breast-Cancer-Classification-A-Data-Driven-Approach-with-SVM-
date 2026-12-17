@@ -1,0 +1,192 @@
+{
+  "dataset": {
+    "rows": 569,
+    "malignant": 212,
+    "benign": 357
+  },
+  "leakage_free": {
+    "split": "70/30 stratified, random_state=42",
+    "n_train": 398,
+    "svm_best_params": {
+      "svc__C": 10,
+      "svc__gamma": 0.01,
+      "svc__kernel": "rbf"
+    },
+    "svm_cv_accuracy": 0.9497151898734177,
+    "results": [
+      {
+        "model": "Majority class (always benign)",
+        "n_test": 171,
+        "accuracy": 0.6257309941520468,
+        "accuracy_95ci": [
+          0.5511821962668444,
+          0.6947546974701153
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            64
+          ],
+          [
+            0,
+            107
+          ]
+        ],
+        "malignant_total": 64,
+        "malignant_missed": 64,
+        "benign_total": 107,
+        "benign_flagged_malignant": 0,
+        "malignant_recall": 0.0,
+        "benign_recall": 1.0
+      },
+      {
+        "model": "Logistic regression (scaled)",
+        "n_test": 171,
+        "accuracy": 0.8947368421052632,
+        "accuracy_95ci": [
+          0.8397539308357399,
+          0.9323735262454124
+        ],
+        "confusion_matrix": [
+          [
+            59,
+            5
+          ],
+          [
+            13,
+            94
+          ]
+        ],
+        "malignant_total": 64,
+        "malignant_missed": 5,
+        "benign_total": 107,
+        "benign_flagged_malignant": 13,
+        "malignant_recall": 0.921875,
+        "benign_recall": 0.8785046728971962
+      },
+      {
+        "model": "SVM, scaling inside CV search",
+        "n_test": 171,
+        "accuracy": 0.9064327485380117,
+        "accuracy_95ci": [
+          0.8534205080211315,
+          0.9415847996402031
+        ],
+        "confusion_matrix": [
+          [
+            59,
+            5
+          ],
+          [
+            11,
+            96
+          ]
+        ],
+        "malignant_total": 64,
+        "malignant_missed": 5,
+        "benign_total": 107,
+        "benign_flagged_malignant": 11,
+        "malignant_recall": 0.921875,
+        "benign_recall": 0.897196261682243
+      }
+    ],
+    "same_split_as_notebook": {
+      "model": "SVM pipeline on the notebook's unstratified split",
+      "n_test": 171,
+      "accuracy": 0.9707602339181286,
+      "accuracy_95ci": [
+        0.9333861030651265,
+        0.9874473827872106
+      ],
+      "confusion_matrix": [
+        [
+          59,
+          4
+        ],
+        [
+          1,
+          107
+        ]
+      ],
+      "malignant_total": 63,
+      "malignant_missed": 4,
+      "benign_total": 108,
+      "benign_flagged_malignant": 1,
+      "malignant_recall": 0.9365079365079365,
+      "benign_recall": 0.9907407407407407
+    },
+    "repeated_nested_cv": {
+      "outer_folds": 25,
+      "accuracy_mean": 0.9296910417637012,
+      "accuracy_min": 0.8849557522123894,
+      "accuracy_max": 0.9736842105263158,
+      "accuracy_p05": 0.9035087719298246,
+      "accuracy_p95": 0.9631578947368421,
+      "malignant_recall_mean": 0.8755260243632336
+    }
+  },
+  "historical_replay": {
+    "note": "Replays notebook cells 18-43 with the installed library versions.",
+    "results": [
+      {
+        "model": "Historical replay: linear SVM, unscaled",
+        "n_test": 171,
+        "accuracy": 0.9298245614035088,
+        "accuracy_95ci": [
+          0.8813564799894386,
+          0.9594045288322607
+        ],
+        "confusion_matrix": [
+          [
+            56,
+            7
+          ],
+          [
+            5,
+            103
+          ]
+        ],
+        "malignant_total": 63,
+        "malignant_missed": 7,
+        "benign_total": 108,
+        "benign_flagged_malignant": 5,
+        "malignant_recall": 0.8888888888888888,
+        "benign_recall": 0.9537037037037037
+      },
+      {
+        "model": "Historical replay: tuned SVM",
+        "n_test": 171,
+        "accuracy": 0.9473684210526315,
+        "accuracy_95ci": [
+          0.903011065572308,
+          0.9720667191196644
+        ],
+        "confusion_matrix": [
+          [
+            57,
+            6
+          ],
+          [
+            3,
+            105
+          ]
+        ],
+        "malignant_total": 63,
+        "malignant_missed": 6,
+        "benign_total": 108,
+        "benign_flagged_malignant": 3,
+        "malignant_recall": 0.9047619047619048,
+        "benign_recall": 0.9722222222222222
+      }
+    ],
+    "tuned_params": {
+      "kernel": "linear",
+      "gamma": 0.1,
+      "C": 1
+    },
+    "notebook_reported": {
+      "linear_svm_accuracy": 0.9298,
+      "tuned_svm_accuracy": 0.9474
+    }
+  }
+}
